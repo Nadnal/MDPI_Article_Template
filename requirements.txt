@@ -1,0 +1,13 @@
+torch==2.0.0
+torchvision==0.15.0
+opencv-python==4.8.0.74
+numpy==1.24.3
+mediapipe==0.8.11
+pyttsx3==2.90
+pydantic==2.0.0
+PyYAML==6.0
+Pillow==9.5.0
+scipy==1.11.0
+scikit-image==0.21.0
+openai>=1.30.0
+

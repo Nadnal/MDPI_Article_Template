@@ -1,0 +1,37 @@
+.env
+
+# Python cache/build artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# IDE/editor
+.idea/
+.vscode/
+
+# Runtime logs/temp
+logs/
+*.log
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Large model/checkpoint artifacts (use external download or Git LFS)
+models/
+*.pt
+*.pth
+*.onnx
+*.bin
+*.pyc

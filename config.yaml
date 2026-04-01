@@ -1,0 +1,74 @@
+# Configuration for Interactive Vision-Assisted Object Grasping System
+
+# Model settings
+model:
+  detection_model: 'yolov5s'
+  confidence_threshold: 0.35
+  nms_threshold: 0.45
+  device: 'cuda'  # 'cuda' or 'cpu'
+
+# Camera settings
+camera:
+  resolution: [640, 480]
+  fps: 30
+  camera_id: 0
+
+# Hand tracking settings
+hand_tracking:
+  max_hands: 2
+  detection_confidence: 0.7
+  tracking_confidence: 0.5
+
+# Spatial analysis settings
+spatial:
+  distance_threshold_near: 0.15  # meters - considered "in reach"
+  distance_threshold_far: 1.0    # meters - maximum tracking distance
+  hand_size_threshold: 50        # pixels - minimum hand size for tracking
+  touch_margin_px: 14            # balanced margin: less strict than 12, still avoids most accidental hits
+  touch_min_points: 3            # base touch detection threshold
+  touch_min_points_success: 4    # slightly relax final success gate
+  touch_min_inside_ratio: 0.16   # reduce overlap ratio requirement for real-world grasp occlusion
+  touch_consecutive_frames: 3    # faster success confirmation once contact is stable
+  touch_requires_closed_hand: false  # compatibility switch; recommended false when using hybrid mode
+  touch_max_distance_norm: 0.24      # allow practical hand-object offset during actual grasp
+  touch_gate_mode: 'hybrid'          # closed_hand | hybrid | touch_only
+  touch_min_fingertips: 2            # minimum fingertips inside bbox for non-closed-hand success
+
+# Guidance policy settings
+guidance:
+  movement_threshold: 0.05       # normalized distance for movement instructions
+  direction_sensitivity: 0.1     # sensitivity for direction detection
+  update_frequency: 10           # frames between guidance updates
+
+# Audio settings
+audio:
+  engine: 'pyttsx3'  # TTS engine to use
+  language: 'zh'
+  speed: 1.0                     # speech rate (0.5 to 2.0)
+  volume: 0.9
+  enable_audio: true
+
+# Logging settings
+logging:
+  level: 'INFO'  # 'DEBUG', 'INFO', 'WARNING', 'ERROR'
+  log_file: 'logs/system.log'
+
+# Performance settings
+performance:
+  skip_frames: 1                 # process every Nth frame
+  enable_fps_counter: true
+  max_latency_ms: 100            # target maximum latency
+
+# Optional cloud backup detector (runs in parallel with local YOLO)
+vision_fallback:
+  enabled: true
+  model: 'gpt-4o-mini'
+  base_url: 'https://models.inference.ai.azure.com'
+  timeout_sec: 8
+  request_interval_sec: 1.0
+  max_result_age_sec: 2.0
+  trigger_missed_frames: 6
+  always_run_targets: ['powerbank']
+  min_confidence: 0.45
+  image_jpeg_quality: 75
+

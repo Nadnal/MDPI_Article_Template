@@ -1,0 +1,81 @@
+{
+  "common_objects": {
+    "bottle": {
+      "coco_id": 39,
+      "description": "Liquid container",
+      "typical_height": 0.25,
+      "grip_type": "cylindrical"
+    },
+    "cup": {
+      "coco_id": 41,
+      "description": "Drinking vessel",
+      "typical_height": 0.1,
+      "grip_type": "cylindrical"
+    },
+    "phone": {
+      "coco_id": 77,
+      "description": "Mobile device",
+      "typical_height": 0.15,
+      "grip_type": "rectangular"
+    },
+    "earbuds": {
+      "coco_id": 77,
+      "description": "Bluetooth earbuds (proxy detection via phone-like electronics)",
+      "typical_height": 0.05,
+      "grip_type": "pinch"
+    },
+    "powerbank": {
+      "coco_id": 77,
+      "description": "Portable power bank (proxy detection via phone-like electronics)",
+      "typical_height": 0.12,
+      "grip_type": "rectangular"
+    },
+    "keyboard": {
+      "coco_id": 66,
+      "description": "Input device",
+      "typical_height": 0.03,
+      "grip_type": "rectangular"
+    },
+    "mouse": {
+      "coco_id": 67,
+      "description": "Pointing device",
+      "typical_height": 0.04,
+      "grip_type": "small"
+    },
+    "book": {
+      "coco_id": 73,
+      "description": "Paper collection",
+      "typical_height": 0.25,
+      "grip_type": "rectangular"
+    },
+    "apple": {
+      "coco_id": 53,
+      "description": "Fruit",
+      "typical_height": 0.08,
+      "grip_type": "spherical"
+    },
+    "scissors": {
+      "coco_id": 76,
+      "description": "Cutting tool",
+      "typical_height": 0.15,
+      "grip_type": "handles"
+    },
+    "fork": {
+      "coco_id": 42,
+      "description": "Dining utensil",
+      "typical_height": 0.2,
+      "grip_type": "handle"
+    },
+    "spoon": {
+      "coco_id": 40,
+      "description": "Dining utensil",
+      "typical_height": 0.2,
+      "grip_type": "handle"
+    }
+  },
+  "object_groups": {
+    "small_objects": ["phone", "earbuds", "powerbank", "mouse", "apple", "spoon", "fork"],
+    "medium_objects": ["cup", "bottle", "book", "scissors"],
+    "large_objects": ["keyboard"]
+  }
+}
